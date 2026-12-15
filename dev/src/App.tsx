@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import '@pivottabledev/js/pivottabledev.css'
 import type {
-  DatasetInputParams,
+  IPTDDatasetInputParams,
   PTDGroupViewType,
   IPTDMainOptionsInputParams,
   IPTDStateInputParams,
@@ -52,7 +52,7 @@ const data: NameRecord[] = YEARS.flatMap((year, y) =>
   )
 )
 
-const dataset: DatasetInputParams = {
+const dataset: IPTDDatasetInputParams = {
   dataSource: {
     data,
     type: 'json',
