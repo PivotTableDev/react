@@ -1,15 +1,15 @@
 "use client";
 
 import React, { useContext, useEffect, useId, useRef, forwardRef, useImperativeHandle } from 'react';
-import { Main, IPTDMainInputParams, type IPTDMain, type IPTDMainOptionsInputParams, type IPTDStateInputParams } from '@pivottabledev/js';
+import { AllInOne, IPTDAllInOneInputParams, type IPTDAllInOne, type IPTDAllInOneOptionsInputParams, type IPTDStateInputParams } from '@pivottabledev/js';
 import { PTDStateContext } from './PTDStateContext';
 
-export interface PTDMainRef extends IPTDMain {
+export interface PTDMainRef extends IPTDAllInOne {
 }
 
-export interface PTDMainProps extends IPTDMainInputParams {
+export interface PTDMainProps extends IPTDAllInOneInputParams {
   state?: IPTDStateInputParams;
-  options?: IPTDMainOptionsInputParams;
+  options?: IPTDAllInOneOptionsInputParams;
 }
 
 const PTDMain = forwardRef<PTDMainRef, PTDMainProps>(({ state: ownState, options }, ref) => {
@@ -17,12 +17,12 @@ const PTDMain = forwardRef<PTDMainRef, PTDMainProps>(({ state: ownState, options
     const state = ownState ?? groupState;
 
     const containerId = `ptd-main-${useId()}`;
-    const mainRef = useRef<IPTDMain | null>(null);
+    const mainRef = useRef<IPTDAllInOne | null>(null);
 
     useImperativeHandle(ref, () => {
         const methodCache = new Map<string | symbol, (...args: any[]) => any>();
 
-        const handler: ProxyHandler<IPTDMain> = {
+        const handler: ProxyHandler<IPTDAllInOne> = {
             get(_, prop) {
                 const instance = mainRef.current;
                 if (!instance || !(prop in instance)) return undefined;
@@ -41,11 +41,11 @@ const PTDMain = forwardRef<PTDMainRef, PTDMainProps>(({ state: ownState, options
             },
         };
 
-        return new Proxy({} as IPTDMain, handler) as PTDMainRef;
+        return new Proxy({} as IPTDAllInOne, handler) as PTDMainRef;
     }, []);
 
     useEffect(() => {
-        const main = Main(containerId, { state, options });
+        const main = AllInOne(containerId, { state, options });
         mainRef.current = main;
         return () => {
             mainRef.current?.dispose();
