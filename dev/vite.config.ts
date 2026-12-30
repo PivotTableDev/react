@@ -29,7 +29,7 @@ export default defineConfig({
   },
   server: {
     fs: {
-      allow: [__dirname, wrapperRoot, resolve(__dirname, '../../../triple')],
+      allow: [__dirname, wrapperRoot],
     },
   },
 })
